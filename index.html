@@ -26,7 +26,7 @@ window.CONFIG = {
 :root {
   --bg: #EDF0EA; --surface: #FAFBF8; --ink: #17211B; --muted: #55625A; --line: #D1D9D0;
   --pitch: #1D6A47; --on-pitch: #FFFFFF; --no: #B23B2B; --on-no: #FFFFFF; --wait: #C3CCC4;
-  --maybe: #A8620A; --on-maybe: #FFFFFF; --work: #35598C; --on-work: #FFFFFF;
+  --maybe: #A8620A; --on-maybe: #FFFFFF; --work: #35598C; --on-work: #FFFFFF; --yellow: #D9A400;
   --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
@@ -35,7 +35,7 @@ window.CONFIG = {
   :root {
     --bg: #0E1511; --surface: #17211B; --ink: #E8EFE9; --muted: #97A49B; --line: #2B3A31;
     --pitch: #55B583; --on-pitch: #07160E; --no: #E4745F; --on-no: #1E0B07; --wait: #3F4C44;
-    --maybe: #E5A94B; --on-maybe: #1F1300; --work: #86AEE8; --on-work: #07121F;
+    --maybe: #E5A94B; --on-maybe: #1F1300; --work: #86AEE8; --on-work: #07121F; --yellow: #F2C94C;
     color-scheme: dark;
   }
 }
@@ -177,6 +177,81 @@ form.stack textarea { min-height: 120px; resize: vertical; }
 .item.ren { flex-wrap: wrap; }
 .item.ren .field { flex: 1 1 160px; min-width: 0; }
 
+/* ---------- statistiche ---------- */
+.seg { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.seg button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: transparent; font-weight: 600; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--pitch); border-color: var(--pitch); color: var(--on-pitch); }
+.seg.main button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; margin-top: 12px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tile b { font: 700 28px/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.tile span { color: var(--muted); font-size: 14px; line-height: 1.25; }
+.res { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; font: 700 16px/1 var(--display); flex: none; }
+.res.w { background: var(--pitch); color: var(--on-pitch); }
+.res.l { background: var(--no); color: var(--on-no); }
+.res.d { background: var(--wait); color: var(--ink); }
+.mlist { display: flex; flex-direction: column; margin-top: 8px; }
+.mrow { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 28px; gap: 10px; align-items: center; padding: 10px 2px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; width: 100%; min-height: 54px; }
+.mrow:first-child { border-top: 0; }
+.mrow .d { font: 600 15px/1.1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.mrow .t { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; }
+.mrow .t small { color: var(--muted); font-size: 14px; line-height: 1.3; }
+.mrow .s { font: 700 21px/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mrow:hover .t > span { text-decoration: underline; text-underline-offset: 3px; }
+.kick { font-size: 15px; }
+.scoreline { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 14px; text-align: center; }
+.scoreline .tm { font: 700 clamp(16px, 5vw, 22px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.scoreline .tm.us { color: var(--pitch); }
+.scoreline .sc { font: 700 46px/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.verdict { text-align: center; font-weight: 600; margin-top: 8px !important; }
+.verdict.w { color: var(--pitch) !important; } .verdict.l { color: var(--no) !important; }
+.cmp { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.cmp th, .cmp td { padding: 8px 6px; border-top: 1px solid var(--line); }
+.cmp tr:first-child th, .cmp tr:first-child td { border-top: 0; }
+.cmp td { width: 64px; text-align: center; font: 700 20px/1 var(--display); }
+.cmp thead th { font: 700 14px/1.1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: center; }
+.cmp tbody th { font-weight: 500; text-align: center; color: var(--muted); }
+.back { align-self: flex-start; }
+.tbl th button.sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; min-height: 36px; text-align: center; }
+.tbl th[aria-sort] { color: var(--ink); }
+.tbl td.on { font-weight: 700; }
+.tbl.compact th, .tbl.compact td { padding: 9px 6px; }
+.tbl.compact thead th { min-width: 0; }
+.tbl.compact tbody th { min-width: 0; }
+.nm { background: none; border: 0; padding: 0; text-align: left; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; min-height: 32px; overflow-wrap: anywhere; }
+.nm:hover { text-decoration-color: currentColor; }
+.lu { display: flex; flex-direction: column; margin-top: 8px; }
+.lu-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.lu-row:first-child { border-top: 0; }
+.lu-row.me .nm { font-weight: 700; text-decoration-color: currentColor; }
+.lu-row small { display: block; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.num { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font: 700 15px/1 var(--display); font-variant-numeric: tabular-nums; }
+.lu-end { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.pts { font: 700 17px/1 var(--display); }
+.cards { display: inline-flex; gap: 3px; }
+.cy, .cr { width: 11px; height: 15px; border-radius: 2px; display: inline-block; }
+.cy { background: var(--yellow); } .cr { background: var(--no); }
+.me-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; width: 100%; border: 2px solid var(--pitch); }
+.me-card b { font: 700 22px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.me-card span { color: var(--muted); }
+.me-card i { font-style: normal; font-weight: 600; color: var(--pitch); flex: none; }
+.chip-roster { font: 700 13px/1 var(--display); text-transform: uppercase; letter-spacing: .08em; padding: 4px 8px 3px; border-radius: 6px; border: 2px solid var(--pitch); color: var(--pitch); vertical-align: middle; margin-left: 6px; }
+/* editor partite (gestione) */
+.ed-sec { font: 700 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 0; }
+.ed-row { border-top: 1px solid var(--line); padding: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.ed-top { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; align-items: center; }
+.ed-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ed-acts .del:last-child { margin-left: auto; }
+.ed-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.ed-stats label, .lbl { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.lbl { font-size: 16px; color: var(--ink); }
+.nin { min-height: 44px; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); padding: 4px 8px; width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.tstat { display: grid; grid-template-columns: minmax(96px, 1.3fr) 1fr 1fr; gap: 6px 10px; align-items: center; }
+.tstat > b { font: 700 15px/1.1 var(--display); text-transform: uppercase; letter-spacing: .06em; text-align: center; overflow-wrap: anywhere; }
+.tstat > span { color: var(--muted); font-weight: 600; font-size: 15px; }
+.spl summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.item small { color: var(--muted); }
+
 .toast { position: fixed; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); display: flex; justify-content: center; padding: 0 16px 16px; pointer-events: none; }
 .toast div { background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; max-width: 520px; font-weight: 500; }
 .toast div.err { background: var(--no); color: var(--on-no); }
@@ -193,6 +268,7 @@ form.stack textarea { min-height: 120px; resize: vertical; }
     <div class="halfway" aria-hidden="true"></div>
     <nav id="tabs" aria-label="Sezioni">
       <button type="button" id="tab-cal" aria-current="page">Calendario</button>
+      <button type="button" id="tab-stats">Statistiche</button>
       <button type="button" id="tab-sizes" hidden>Taglie</button>
       <button type="button" id="tab-admin" hidden>Gestione</button>
     </nav>
@@ -201,6 +277,8 @@ form.stack textarea { min-height: 120px; resize: vertical; }
   <section id="view-cal" class="stack" aria-live="polite">
     <div class="panel"><h2>Caricamento</h2><p>Sto recuperando il calendario della squadra.</p></div>
   </section>
+
+  <section id="view-stats" class="stack" hidden></section>
 
   <section id="view-sizes" class="stack" hidden></section>
 
@@ -565,7 +643,13 @@ form.stack textarea { min-height: 120px; resize: vertical; }
         h('div', { class: 'grp' }, h('h3', null, 'Senza risposta (' + t.wait.length + ')'),
           t.wait.length ? h('div', { class: 'chips' }, t.wait.map(function (p) { return chip(p, 'wait'); })) : h('p', { class: 'hint' }, 'Hanno risposto tutti.')));
     }
-    return h('article', { class: 'ev' + (past ? ' past' : '') }, head, answer, summary, detail);
+    var result = null, mt = ev.type === 'partita' && ST.loaded ? ST.matches.find(function (x) { return x.event_id === ev.id; }) : null;
+    if (mt) {
+      var tt = teamsOf(mt);
+      result = h('button', { class: 'link', type: 'button', style: 'align-self:flex-start', onclick: function () { openMatch(mt.id); } },
+        'Risultato: ' + tt[0] + ' ' + tt[2] + '-' + tt[3] + ' ' + tt[1] + ' · formazione e marcatori');
+    }
+    return h('article', { class: 'ev' + (past ? ' past' : '') }, head, result, answer, summary, detail);
   }
 
   function renderCalendar() {
@@ -809,6 +893,602 @@ form.stack textarea { min-height: 120px; resize: vertical; }
     var wrap = box.querySelector('.tbl-wrap'), sx = wrap ? wrap.scrollLeft : 0;
     box.replaceChildren.apply(box, parts);
     wrap = box.querySelector('.tbl-wrap'); if (wrap && sx) wrap.scrollLeft = sx;
+  }
+
+  /* ---------- statistiche: dati ---------- */
+  var TEAM = 'PDO';  // nome della nostra squadra nei risultati
+  var ST = { loaded: false, loading: null, error: false, matches: [], ps: [], players: [], detail: new Map(), logs: new Map(), failed: new Set(), fetching: new Set() };
+  var SV = { tab: 'tot', season: 'all', sort: 'points', match: null, player: null, depth: 0 };
+  var RES = { w: { short: 'V', label: 'Vittoria' }, d: { short: 'P', label: 'Pareggio' }, l: { short: 'S', label: 'Sconfitta' } };
+  var LU_COLS = 'stat_player_id,match_id,number,played,tries,conv_made,conv_att,pen_made,pen_att,drop_made,drop_att,yellow,red';
+
+  var num = function (v) { return Number(v) || 0; };
+  var seasonLabel = function (s) { var p = String(s || '').split('-'); return p.length === 2 ? '20' + p[0] + '/' + p[1] : String(s || ''); };
+  function shortDate(iso, year) { return fmt(year ? { day: 'numeric', month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' }, parseISO(iso)); }
+  function resOf(m) { return num(m.our_points) > num(m.opp_points) ? 'w' : num(m.our_points) < num(m.opp_points) ? 'l' : 'd'; }
+  function teamsOf(m) { return m.home ? [TEAM, m.opponent, num(m.our_points), num(m.opp_points)] : [m.opponent, TEAM, num(m.opp_points), num(m.our_points)]; }
+  function seasonsList() { var s = []; ST.matches.forEach(function (m) { if (s.indexOf(m.season) < 0) s.push(m.season); }); return s.sort().reverse(); }
+  function matchesOf(season) { return ST.matches.filter(function (m) { return season === 'all' || m.season === season; }); }
+  function matchById(id) { return ST.matches.find(function (m) { return m.id === id; }); }
+  function statPlayer(id) { return ST.players.find(function (p) { return p.id === id; }); }
+  function myStatPlayer() {
+    if (state.coach || !state.me) return null;
+    return ST.players.find(function (p) { return p.player_id === state.me; }) || null;
+  }
+  function rowPoints(r) { return 5 * num(r.tries) + 2 * num(r.conv_made) + 3 * num(r.pen_made) + 3 * num(r.drop_made); }
+  function kicks(t) {
+    var m = num(t.conv_made) + num(t.pen_made), a = num(t.conv_att) + num(t.pen_att);
+    return { m: m, a: a, pct: a ? Math.round(m / a * 100) : null };
+  }
+
+  function loadStats(force) {
+    if (ST.loading) return ST.loading;
+    if (ST.loaded && !force) { renderStats(); return Promise.resolve(); }
+    ST.loading = Promise.all([
+      api('matches?select=*&order=date.desc'),
+      api('v_player_season?select=*'),
+      api('stat_players?select=id,name,player_id&order=name')
+    ]).then(function (r) {
+      ST.matches = (r[0] || []).map(function (m) { m.date = String(m.date || '').slice(0, 10); m.note = String(m.note || ''); return m; });
+      ST.ps = r[1] || [];
+      ST.players = (r[2] || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'it'); });
+      if (force) { ST.detail.clear(); ST.logs.clear(); ST.failed.clear(); }
+      ST.loaded = true; ST.error = false;
+    }, function () { ST.error = true; }).then(function () {
+      ST.loading = null;
+      renderStats(); renderMatchAdmin(); renderCalendar();
+    });
+    return ST.loading;
+  }
+  // Righe di formazione: di una partita ('m') o di un giocatore ('p'), caricate quando servono.
+  function getRows(kind, id) {
+    var cache = kind === 'm' ? ST.detail : ST.logs;
+    if (cache.has(id)) return Promise.resolve(cache.get(id));
+    var q = kind === 'm' ? 'match_id=eq.' + id + '&order=number' : 'stat_player_id=eq.' + id;
+    return api('match_players?select=' + LU_COLS + '&' + q).then(function (r) { cache.set(id, r || []); return r || []; });
+  }
+  function needRows(kind, id) {
+    var cache = kind === 'm' ? ST.detail : ST.logs, key = kind + id;
+    if (cache.has(id)) return cache.get(id);
+    if (!ST.fetching.has(key) && !ST.failed.has(key)) {
+      ST.fetching.add(key);
+      getRows(kind, id).catch(function () { ST.failed.add(key); }).then(function () { ST.fetching.delete(key); renderStats(); });
+    }
+    return null;
+  }
+
+  var SUMK = ['caps', 'tries', 'conv_made', 'conv_att', 'pen_made', 'pen_att', 'drop_made', 'drop_att', 'yellow', 'red', 'points'];
+  function playerTotals(season) {
+    var map = new Map();
+    ST.ps.forEach(function (r) {
+      if (season !== 'all' && r.season !== season) return;
+      var t = map.get(r.stat_player_id);
+      if (!t) {
+        var sp = statPlayer(r.stat_player_id) || r;
+        t = { id: r.stat_player_id, name: sp.name, player_id: sp.player_id };
+        SUMK.forEach(function (k) { t[k] = 0; });
+        map.set(r.stat_player_id, t);
+      }
+      SUMK.forEach(function (k) { t[k] += num(r[k]); });
+    });
+    return Array.from(map.values());
+  }
+  function teamSum(ms) {
+    var s = { g: ms.length, w: 0, d: 0, l: 0, pf: 0, pa: 0, tf: 0, ta: 0 };
+    ms.forEach(function (m) { s[resOf(m)]++; s.pf += num(m.our_points); s.pa += num(m.opp_points); s.tf += num(m.our_tries); s.ta += num(m.opp_tries); });
+    return s;
+  }
+
+  /* ---------- statistiche: navigazione (il tasto Indietro del telefono funziona) ---------- */
+  function statsNav(hash) {
+    if (location.hash !== hash) { history.pushState(null, '', hash); SV.depth++; }
+    route();
+  }
+  function openMatch(id) { statsNav('#partita-' + id); }
+  function openPlayer(id) { statsNav('#giocatore-' + id); }
+  function statsBack() {
+    if (SV.depth > 0) history.back();
+    else { history.replaceState(null, '', '#statistiche'); route(); }
+  }
+  function clearHash() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    SV.depth = 0;
+  }
+  function route() {
+    var m = /^#(partita|giocatore)-([0-9a-f-]{36})$/.exec(location.hash);
+    SV.match = m && m[1] === 'partita' ? m[2] : null;
+    SV.player = m && m[1] === 'giocatore' ? m[2] : null;
+    if (m || location.hash === '#statistiche') {
+      state.askPin = false;
+      if (state.view !== 'stats') setView('stats'); else window.scrollTo({ top: 0 });
+      loadStats();
+    } else if (state.view === 'stats') { setView('cal'); renderAll(); }
+  }
+  window.addEventListener('popstate', function () { SV.depth = Math.max(0, SV.depth - 1); route(); });
+
+  /* ---------- statistiche: pezzi comuni ---------- */
+  function tile(value, label) { return h('div', { class: 'tile' }, h('b', null, value), h('span', null, label)); }
+  function teamTiles(ms) {
+    var s = teamSum(ms);
+    return h('div', { class: 'tiles' },
+      tile(s.g, s.g === 1 ? 'partita giocata' : 'partite giocate'),
+      tile(s.w + '-' + s.d + '-' + s.l, 'vinte, pari, perse'),
+      tile(s.pf + '-' + s.pa, 'punti fatti e subiti'),
+      tile(s.tf + '-' + s.ta, 'mete fatte e subite'));
+  }
+  function teamName(n) { return n === TEAM ? h('b', null, n) : n; }
+  function matchRow(m, extra, withYear) {
+    var t = teamsOf(m), r = resOf(m);
+    return h('button', { class: 'mrow', type: 'button', onclick: function () { openMatch(m.id); } },
+      h('span', { class: 'd' }, shortDate(m.date, withYear)),
+      h('span', { class: 't' }, h('span', null, teamName(t[0]), ' – ', teamName(t[1])), extra ? h('small', null, extra) : null),
+      h('span', { class: 's' }, t[2] + '-' + t[3]),
+      h('span', { class: 'res ' + r, role: 'img', 'aria-label': RES[r].label }, RES[r].short));
+  }
+  function contrib(r) {
+    var p = [];
+    if (num(r.tries)) p.push(r.tries + (num(r.tries) === 1 ? ' meta' : ' mete'));
+    if (num(r.conv_att)) p.push('trasf. ' + r.conv_made + '/' + r.conv_att);
+    if (num(r.pen_att)) p.push('punizioni ' + r.pen_made + '/' + r.pen_att);
+    if (num(r.drop_att)) p.push('drop ' + r.drop_made + '/' + r.drop_att);
+    return p.join(' · ');
+  }
+  function cardIcons(r) {
+    var y = num(r.yellow), rd = num(r.red), out = [], i;
+    for (i = 0; i < y; i++) out.push(h('i', { class: 'cy' }));
+    for (i = 0; i < rd; i++) out.push(h('i', { class: 'cr' }));
+    if (!out.length) return null;
+    var lab = [y ? y + (y === 1 ? ' cartellino giallo' : ' cartellini gialli') : '', rd ? rd + (rd === 1 ? ' cartellino rosso' : ' cartellini rossi') : ''].filter(Boolean).join(', ');
+    return h('span', { class: 'cards', role: 'img', 'aria-label': lab, title: lab }, out);
+  }
+  function backLink() { return h('button', { class: 'link back', type: 'button', onclick: statsBack }, '← Tutte le statistiche'); }
+  function retryBox(kind, id) {
+    return h('div', { class: 'panel' }, h('p', null, 'Non riesco a caricare i dati.'),
+      h('button', { class: 'link', type: 'button', onclick: function () { ST.failed.delete(kind + id); renderStats(); } }, 'Riprova'));
+  }
+
+  /* ---------- statistiche: vista principale ---------- */
+  var COLS = [
+    { k: 'caps', label: 'Presenze', v: function (t) { return t.caps; } },
+    { k: 'points', label: 'Punti', v: function (t) { return t.points; } },
+    { k: 'tries', label: 'Mete', v: function (t) { return t.tries; } },
+    { k: 'kicks', label: 'Calci', v: function (t) { return kicks(t).m; }, txt: function (t) { var k = kicks(t); return k.a ? k.m + '/' + k.a : 0; } },
+    { k: 'pct', label: '% calci', v: function (t) { var k = kicks(t); return k.a >= 5 ? k.m / k.a : -1; }, txt: function (t) { var k = kicks(t); return k.a ? k.pct + '%' : 0; } },
+    { k: 'drop', label: 'Drop', v: function (t) { return t.drop_made; } },
+    { k: 'yellow', label: 'Gialli', v: function (t) { return t.yellow; } },
+    { k: 'red', label: 'Rossi', v: function (t) { return t.red; } }
+  ];
+  function leaderboard(season) {
+    var col = COLS.find(function (c) { return c.k === SV.sort; }) || COLS[1];
+    var rows = playerTotals(season).filter(function (t) { return t.caps || t.points || t.yellow || t.red; });
+    rows.sort(function (a, b) { return (col.v(b) - col.v(a)) || (b.points - a.points) || (b.caps - a.caps) || a.name.localeCompare(b.name, 'it'); });
+    var mine = myStatPlayer();
+    var head = h('tr', null, h('th', { scope: 'col' }, 'Giocatore'), COLS.map(function (c) {
+      var on = c.k === col.k;
+      return h('th', { scope: 'col', 'aria-sort': on ? 'descending' : null },
+        h('button', { class: 'sort', type: 'button', onclick: function () { SV.sort = c.k; renderStats(); } }, c.label + (on ? ' ▾' : '')));
+    }));
+    var body = rows.map(function (t) {
+      return h('tr', { class: mine && mine.id === t.id ? 'me' : '' },
+        h('th', { scope: 'row' }, h('button', { class: 'nm', type: 'button', onclick: function () { openPlayer(t.id); } }, t.name)),
+        COLS.map(function (c) {
+          var v = c.txt ? c.txt(t) : c.v(t);
+          return h('td', { class: !v ? 'empty' : c.k === col.k ? 'on' : '' }, v || '–');
+        }));
+    });
+    return h('div', { class: 'panel' },
+      h('h2', null, 'Giocatori'),
+      h('p', null, 'Tocca il titolo di una colonna per ordinare, e un nome per la scheda del giocatore. Le presenze contano solo chi è entrato in campo; nella % calci (trasformazioni e punizioni) la classifica considera chi ha calciato almeno 5 volte.'),
+      rows.length ? h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, head), h('tbody', null, body)))
+        : h('p', { class: 'hint', style: 'margin-top:10px' }, 'Nessun dato per questa stagione.'));
+  }
+  function seasonTable() {
+    var head = h('tr', null, [['Stagione'], ['G', 'Giocate'], ['V', 'Vinte'], ['P', 'Pari'], ['S', 'Perse'], ['Punti', 'Punti fatti e subiti']].map(function (x) { return h('th', { scope: 'col', title: x[1] || null }, x[0]); }));
+    var body = seasonsList().map(function (s) {
+      var t = teamSum(matchesOf(s));
+      return h('tr', null,
+        h('th', { scope: 'row' }, h('button', { class: 'nm', type: 'button', onclick: function () { SV.season = s; renderStats(); window.scrollTo({ top: 0 }); } }, seasonLabel(s))),
+        [t.g, t.w, t.d, t.l, t.pf + '-' + t.pa].map(function (v) { return h('td', null, v); }));
+    });
+    return h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl compact' }, h('thead', null, head), h('tbody', null, body)));
+  }
+  function statsHome() {
+    var seasons = seasonsList();
+    if (SV.season !== 'all' && seasons.indexOf(SV.season) < 0) SV.season = 'all';
+    var parts = [];
+    var tabs = h('div', { class: 'seg main', role: 'group', 'aria-label': 'Sezione' },
+      [['tot', 'Totali'], ['seasons', 'Stagioni e partite']].map(function (x) {
+        return h('button', { type: 'button', 'aria-pressed': String(SV.tab === x[0]), onclick: function () { SV.tab = x[0]; renderStats(); } }, x[1]);
+      }));
+    var picker = h('div', { class: 'seg', role: 'group', 'aria-label': 'Stagione' }, ['all'].concat(seasons).map(function (s) {
+      return h('button', { type: 'button', 'aria-pressed': String(SV.season === s), onclick: function () { SV.season = s; renderStats(); } },
+        s === 'all' ? 'Tutte le stagioni' : seasonLabel(s));
+    }));
+    parts.push(h('div', { class: 'panel stack' },
+      h('div', null, h('h2', null, 'Statistiche'),
+        h('p', null, ST.matches.length ? 'Risultati e numeri della squadra dalla stagione ' + seasonLabel(seasons[seasons.length - 1]) + ' a oggi.' : 'Non ci sono ancora partite registrate.')),
+      tabs, picker));
+    if (!ST.matches.length) return parts;
+
+    var me = myStatPlayer();
+    if (me && SV.tab === 'tot') {
+      var mt = playerTotals(SV.season).find(function (t) { return t.id === me.id; });
+      parts.push(h('button', { class: 'panel me-card', type: 'button', onclick: function () { openPlayer(me.id); } },
+        h('div', null, h('b', null, 'Le tue statistiche'),
+          h('span', { style: 'display:block' }, mt ? mt.caps + (mt.caps === 1 ? ' presenza' : ' presenze') + ' · ' + mt.points + ' punti · ' + mt.tries + (mt.tries === 1 ? ' meta' : ' mete')
+            : 'Nessuna presenza in questa stagione.')),
+        h('i', null, 'Apri →')));
+    }
+
+    var ms = matchesOf(SV.season);
+    if (SV.tab === 'tot') {
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Squadra'),
+        h('p', null, SV.season === 'all' ? 'Tutte le stagioni' : 'Stagione ' + seasonLabel(SV.season)), teamTiles(ms)));
+      parts.push(leaderboard(SV.season));
+    } else if (SV.season === 'all') {
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Stagioni'), h('p', null, 'Tocca una stagione per vedere tutte le sue partite.'),
+        teamTiles(ms), seasonTable()));
+      var last = ms.slice(0, 5);
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Ultime partite'),
+        h('div', { class: 'mlist' }, last.map(function (m) { return matchRow(m, null, true); }))));
+    } else {
+      var asc = ms.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Stagione ' + seasonLabel(SV.season)), teamTiles(ms)));
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Partite'), h('p', null, 'Tocca una partita per formazione e marcatori.'),
+        h('div', { class: 'mlist' }, asc.map(function (m) { return matchRow(m, (m.home ? 'In casa' : 'In trasferta') + (m.note ? ' · ' + m.note : '')); }))));
+    }
+    return parts;
+  }
+
+  /* ---------- statistiche: partita ---------- */
+  function matchView(id) {
+    var m = matchById(id);
+    if (!m) return [backLink(), h('div', { class: 'panel' }, h('h2', null, 'Partita non trovata'), h('p', null, 'Forse è stata rimossa.'))];
+    var t = teamsOf(m), r = resOf(m);
+    var parts = [backLink()];
+    parts.push(h('div', { class: 'panel' },
+      h('p', { class: 'kick' }, cap(fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, parseISO(m.date))) + ' · Stagione ' + seasonLabel(m.season)),
+      h('div', { class: 'scoreline' },
+        h('span', { class: 'tm' + (t[0] === TEAM ? ' us' : '') }, t[0]),
+        h('span', { class: 'sc', 'aria-label': t[2] + ' a ' + t[3] }, t[2] + '-' + t[3]),
+        h('span', { class: 'tm' + (t[1] === TEAM ? ' us' : '') }, t[1])),
+      h('p', { class: 'verdict ' + r }, RES[r].label + (m.home ? ' in casa' : ' in trasferta')),
+      m.note ? h('p', { style: 'text-align:center' }, m.note) : null));
+
+    var hp = m.home ? 'our_' : 'opp_', ap = m.home ? 'opp_' : 'our_';
+    parts.push(h('div', { class: 'panel' }, h('h2', null, 'Confronto'),
+      h('table', { class: 'cmp' },
+        h('thead', null, h('tr', null, h('th', { scope: 'col' }, t[0]), h('td', null), h('th', { scope: 'col' }, t[1]))),
+        h('tbody', null, [['tries', 'Mete'], ['conv', 'Trasformazioni'], ['pen', 'Punizioni'], ['drop', 'Drop'], ['yellow', 'Cartellini gialli'], ['red', 'Cartellini rossi']].map(function (x) {
+          return h('tr', null, h('td', null, num(m[hp + x[0]])), h('th', { scope: 'row' }, x[1]), h('td', null, num(m[ap + x[0]])));
+        })))));
+
+    var rows = needRows('m', id), lineup;
+    if (rows) {
+      var mine = myStatPlayer();
+      var luRow = function (x) {
+        var sp = statPlayer(x.stat_player_id) || { id: x.stat_player_id, name: '?' };
+        var c = contrib(x), pts = rowPoints(x);
+        return h('div', { class: 'lu-row' + (mine && mine.id === sp.id ? ' me' : '') },
+          h('span', { class: 'num', 'aria-label': 'Numero ' + x.number }, x.number),
+          h('div', { style: 'min-width:0' }, h('button', { class: 'nm', type: 'button', onclick: function () { openPlayer(sp.id); } }, sp.name), c ? h('small', null, c) : null),
+          h('div', { class: 'lu-end' }, cardIcons(x), pts ? h('span', { class: 'pts' }, pts + ' pt') : null));
+      };
+      var on = rows.filter(function (x) { return x.played; }), off = rows.filter(function (x) { return !x.played; });
+      lineup = h('div', { class: 'panel' }, h('h2', null, 'Formazione'),
+        rows.length ? h('p', null, on.length + ' giocatori in campo.') : h('p', null, 'Formazione non inserita.'),
+        on.length ? h('div', { class: 'lu' }, on.map(luRow)) : null,
+        off.length ? [h('h3', { class: 'ed-sec', style: 'margin-top:16px' }, 'In distinta, non entrati'), h('div', { class: 'lu' }, off.map(luRow))] : null);
+    } else lineup = ST.failed.has('m' + id) ? retryBox('m', id) : h('div', { class: 'panel' }, h('h2', null, 'Formazione'), h('p', null, 'Caricamento…'));
+    parts.push(lineup);
+    if (state.pin) {
+      parts.push(h('button', { class: 'more', type: 'button', onclick: function () { clearHash(); setView('admin'); startMatchEdit(m); } }, 'Modifica questa partita'));
+    }
+    return parts;
+  }
+
+  /* ---------- statistiche: giocatore ---------- */
+  function playerView(id) {
+    var sp = statPlayer(id);
+    if (!sp) return [backLink(), h('div', { class: 'panel' }, h('h2', null, 'Giocatore non trovato'))];
+    var tot = playerTotals('all').find(function (t) { return t.id === id; }) || { caps: 0, points: 0, tries: 0, yellow: 0, red: 0 };
+    var k = kicks(tot);
+    var seasons = ST.ps.filter(function (r) { return r.stat_player_id === id; }).sort(function (a, b) { return b.season.localeCompare(a.season); });
+    var log = needRows('p', id);
+    var games = log ? log.map(function (x) { return { r: x, m: matchById(x.match_id) }; }).filter(function (x) { return x.m; })
+      .sort(function (a, b) { return b.m.date.localeCompare(a.m.date); }) : null;
+    var played = games ? games.filter(function (x) { return x.r.played; }) : [];
+    var parts = [backLink()];
+    parts.push(h('div', { class: 'panel' },
+      h('h2', null, sp.name, sp.player_id && playerById(sp.player_id) ? h('span', { class: 'chip-roster' }, 'In rosa') : null),
+      h('p', null, played.length ? 'Prima presenza: ' + longDate(played[played.length - 1].m.date) + ' ' + played[played.length - 1].m.date.slice(0, 4) + '.' : games ? 'Nessuna presenza in campo.' : ' '),
+      h('div', { class: 'tiles' },
+        tile(tot.caps, tot.caps === 1 ? 'presenza' : 'presenze'),
+        tile(tot.points, 'punti'),
+        tile(tot.tries, tot.tries === 1 ? 'meta' : 'mete'),
+        k.a ? tile(k.m + '/' + k.a, 'calci piazzati (' + k.pct + '%)') : null,
+        num(tot.drop_made) ? tile(tot.drop_made, 'drop') : null,
+        (tot.yellow || tot.red) ? tile(tot.yellow + '/' + tot.red, 'cartellini gialli/rossi') : null)));
+
+    if (seasons.length) {
+      var head = h('tr', null, ['Stagione', 'Presenze', 'Punti', 'Mete', 'Calci', 'Drop', 'Gialli', 'Rossi'].map(function (x) { return h('th', { scope: 'col' }, x); }));
+      var body = seasons.map(function (s) {
+        var kk = kicks(s);
+        return h('tr', null, h('th', { scope: 'row' }, seasonLabel(s.season)),
+          [s.caps, s.points, s.tries, kk.a ? kk.m + '/' + kk.a : 0, s.drop_made, s.yellow, s.red].map(function (v) { return h('td', { class: v ? '' : 'empty' }, v || '–'); }));
+      });
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Per stagione'),
+        h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl compact' }, h('thead', null, head), h('tbody', null, body)))));
+    }
+    if (games) {
+      parts.push(h('div', { class: 'panel' }, h('h2', null, 'Partite'),
+        h('p', null, games.length + (games.length === 1 ? ' partita in distinta.' : ' partite in distinta.')),
+        h('div', { class: 'mlist' }, games.map(function (x) {
+          var c = contrib(x.r);
+          var extra = (x.r.played ? 'N. ' + x.r.number : 'In distinta, non entrato') + (c ? ' · ' + c : '') +
+            (num(x.r.yellow) ? ' · giallo' : '') + (num(x.r.red) ? ' · rosso' : '');
+          return matchRow(x.m, extra, true);
+        }))));
+    } else parts.push(ST.failed.has('p' + id) ? retryBox('p', id) : h('div', { class: 'panel' }, h('p', null, 'Caricamento delle partite…')));
+    return parts;
+  }
+
+  function renderStats() {
+    var box = $('#view-stats');
+    if (!box || state.view !== 'stats') return;
+    var parts;
+    if (!ST.loaded) {
+      parts = [h('div', { class: 'panel' }, h('h2', null, ST.error ? 'Connessione assente' : 'Caricamento'),
+        h('p', null, ST.error ? 'Non riesco a caricare le statistiche.' : 'Sto recuperando le statistiche della squadra.'),
+        ST.error ? h('button', { class: 'link', type: 'button', onclick: function () { ST.error = false; renderStats(); loadStats(); } }, 'Riprova') : null)];
+    } else if (SV.match) parts = matchView(SV.match);
+    else if (SV.player) parts = playerView(SV.player);
+    else parts = statsHome();
+    var wrap = box.querySelector('.tbl-wrap'), sx = wrap ? wrap.scrollLeft : 0;
+    box.replaceChildren.apply(box, parts);
+    wrap = box.querySelector('.tbl-wrap'); if (wrap && sx) wrap.scrollLeft = sx;
+  }
+
+  /* ---------- gestione: partite e statistiche ---------- */
+  var ME = null;          // partita in modifica
+  var spEdit = null, spOpen = false;
+  var LU_FIELDS = [['tries', 'Mete'], ['conv_made', 'Trasf. fatte'], ['conv_att', 'Trasf. calciate'], ['pen_made', 'Pun. fatte'], ['pen_att', 'Pun. calciate'],
+    ['drop_made', 'Drop fatti'], ['drop_att', 'Drop calciati'], ['yellow', 'Gialli'], ['red', 'Rossi']];
+  var TEAM_FIELDS = [['tries', 'Mete'], ['conv', 'Trasformazioni'], ['pen', 'Punizioni'], ['drop', 'Drop'], ['yellow', 'Gialli'], ['red', 'Rossi']];
+
+  function emptyRow(n) {
+    var r = { num: n, sel: '', name: '', played: true };
+    LU_FIELDS.forEach(function (f) { r[f[0]] = 0; });
+    return r;
+  }
+  function selOf(statId) {
+    var sp = statPlayer(statId);
+    if (!sp) return '';
+    return sp.player_id && playerById(sp.player_id) ? 'p:' + sp.player_id : 's:' + sp.id;
+  }
+  function startMatchEdit(m) {
+    if (m) {
+      getRows('m', m.id).then(function (rows) {
+        ME = { id: m.id, date: m.date, opponent: m.opponent, home: !!m.home, note: m.note || '', event_id: m.event_id || '',
+          rows: rows.map(function (x) {
+            var r = { num: x.number, sel: selOf(x.stat_player_id), name: '', played: !!x.played };
+            LU_FIELDS.forEach(function (f) { r[f[0]] = num(x[f[0]]); });
+            return r;
+          }) };
+        ['our', 'opp'].forEach(function (s) { TEAM_FIELDS.concat([['points']]).forEach(function (f) { ME[s + '_' + f[0]] = num(m[s + '_' + f[0]]); }); });
+        showEditor();
+      }, function () { toast('Non riesco a caricare la partita.', true); });
+      return;
+    }
+    ME = { id: null, date: '', opponent: '', home: true, note: '', event_id: '', rows: [] };
+    ['our', 'opp'].forEach(function (s) { TEAM_FIELDS.concat([['points']]).forEach(function (f) { ME[s + '_' + f[0]] = 0; }); });
+    for (var i = 1; i <= 22; i++) ME.rows.push(emptyRow(i));
+    showEditor();
+  }
+  function showEditor() {
+    renderMatchAdmin();
+    var p = $('#panel-matches'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function linkEvent(eid) {
+    ME.event_id = eid;
+    var ev = state.events.find(function (e) { return e.id === eid; });
+    if (ev && !ME.id) {
+      ME.date = ev.date;
+      var opp = ev.note.replace(/^\s*(vs\.?|contro)\s+/i, '').split(',')[0].trim();
+      if (opp && !ME.opponent) ME.opponent = opp.slice(0, 40);
+      var yes = state.players.filter(function (p) { var a = answerOf(eid, p.id); return a && a.status === 'si'; });
+      var filled = ME.rows.some(function (r) { return r.sel; });
+      if (yes.length && !filled) {
+        ME.rows = yes.map(function (p, i) { var r = emptyRow(i + 1); r.sel = 'p:' + p.id; return r; });
+        toast('Formazione precompilata con chi ha risposto "Ci sono"');
+      }
+    }
+    renderMatchAdmin();
+  }
+  function recomputePoints() {
+    ['our', 'opp'].forEach(function (s) {
+      ME[s + '_points'] = 5 * ME[s + '_tries'] + 2 * ME[s + '_conv'] + 3 * ME[s + '_pen'] + 3 * ME[s + '_drop'];
+      var el = $('#me-' + s + '-points'); if (el) el.value = ME[s + '_points'];
+    });
+  }
+  function nin(obj, key, label, after, id) {
+    var input = h('input', { class: 'nin', id: id || null, type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '3', autocomplete: 'off', value: String(num(obj[key])), 'aria-label': label,
+      onfocus: function (e) { e.target.select(); },
+      oninput: function (e) { obj[key] = Math.max(0, parseInt(e.target.value, 10) || 0); if (after) after(); } });
+    return label === null ? input : h('label', null, label, input);
+  }
+  function playerOptions(cur) {
+    var roster = new Set(state.players.map(function (p) { return p.id; }));
+    var opt = function (v, text) { return h('option', { value: v, selected: v === cur }, text); };
+    return [opt('', '— scegli il giocatore —'),
+      h('optgroup', { label: 'In rosa' }, state.players.map(function (p) { return opt('p:' + p.id, p.name); })),
+      h('optgroup', { label: 'Altri giocatori (storico)' }, ST.players.filter(function (sp) { return !(sp.player_id && roster.has(sp.player_id)); })
+        .map(function (sp) { return opt('s:' + sp.id, sp.name); })),
+      opt('new', '+ Nuovo giocatore…')];
+  }
+  function rowEditor(r, i) {
+    var any = LU_FIELDS.some(function (f) { return num(r[f[0]]); });
+    if (r.open == null) r.open = any;
+    var summary = [contrib(r), num(r.yellow) ? 'giallo' : '', num(r.red) ? 'rosso' : ''].filter(Boolean).join(' · ');
+    return h('div', { class: 'ed-row' },
+      h('div', { class: 'ed-top' },
+        h('input', { class: 'nin', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '2', autocomplete: 'off', value: String(r.num || ''), 'aria-label': 'Numero di maglia',
+          oninput: function (e) { r.num = parseInt(e.target.value, 10) || 0; } }),
+        h('select', { class: 'nin', 'aria-label': 'Giocatore con il numero ' + r.num, onchange: function (e) { r.sel = e.target.value; renderMatchAdmin(); } }, playerOptions(r.sel))),
+      r.sel === 'new' ? h('input', { class: 'nin', type: 'text', maxlength: '60', placeholder: 'Nome e cognome', value: r.name, 'aria-label': 'Nome del nuovo giocatore',
+        oninput: function (e) { r.name = e.target.value; } }) : null,
+      r.sel ? h('div', { class: 'ed-acts' },
+        h('button', { class: 'role', type: 'button', 'aria-pressed': String(r.played), title: 'Acceso se è entrato in campo (conta come presenza)',
+          onclick: function () { r.played = !r.played; renderMatchAdmin(); } }, r.played ? 'Entrato' : 'Non entrato'),
+        h('button', { class: 'del', type: 'button', 'aria-expanded': String(!!r.open), onclick: function () { r.open = !r.open; renderMatchAdmin(); } },
+          r.open ? 'Chiudi' : (summary || 'Punti e cartellini') + ' ▾'),
+        h('button', { class: 'del', type: 'button', 'aria-label': 'Togli la riga ' + r.num, onclick: function () { ME.rows.splice(i, 1); renderMatchAdmin(); } }, '×'))
+        : null,
+      r.sel && r.open ? h('div', { class: 'ed-stats' }, LU_FIELDS.map(function (f) { return nin(r, f[0], f[1]); })) : null);
+  }
+  function saveMatch(btn) {
+    var opp = String(ME.opponent || '').trim();
+    if (!ME.date) { toast('Scegli la data.', true); return; }
+    if (!opp) { toast('Scrivi il nome dell\'avversario.', true); return; }
+    var lineup = [], seen = new Set(), nums = new Set();
+    for (var i = 0; i < ME.rows.length; i++) {
+      var r = ME.rows[i];
+      if (!r.sel) continue;
+      var nm = String(r.name || '').trim();
+      if (r.sel === 'new' && !nm) { toast('Scrivi il nome del nuovo giocatore con il numero ' + r.num + '.', true); return; }
+      var key = r.sel === 'new' ? 'n:' + nm.toLowerCase() : r.sel;
+      if (seen.has(key)) { toast('Un giocatore è inserito due volte nella formazione.', true); return; }
+      if (!(r.num >= 1 && r.num <= 40)) { toast('Manca un numero di maglia (da 1 a 40).', true); return; }
+      if (nums.has(r.num)) { toast('Il numero ' + r.num + ' è usato due volte.', true); return; }
+      seen.add(key); nums.add(r.num);
+      var item = { number: r.num, played: r.played };
+      if (r.sel.slice(0, 2) === 'p:') item.player_id = r.sel.slice(2);
+      else if (r.sel.slice(0, 2) === 's:') item.stat_player_id = r.sel.slice(2);
+      else item.name = nm.slice(0, 60);
+      LU_FIELDS.forEach(function (f) { item[f[0]] = num(r[f[0]]); });
+      ['conv', 'pen', 'drop'].forEach(function (k) { item[k + '_att'] = Math.max(item[k + '_att'], item[k + '_made']); });
+      lineup.push(item);
+    }
+    var match = { date: ME.date, opponent: opp.slice(0, 40), home: ME.home, note: String(ME.note || '').trim().slice(0, 80), event_id: ME.event_id || '' };
+    ['our', 'opp'].forEach(function (s) { TEAM_FIELDS.concat([['points']]).forEach(function (f) { match[s + '_' + f[0]] = num(ME[s + '_' + f[0]]); }); });
+    var p = rpc('admin_save_match', { p_pin: state.pin, p_id: ME.id, p_match: match, p_lineup: lineup }).then(function () {
+      toast('Partita salvata');
+      ME = null;
+      return loadStats(true);
+    }, function (e) {
+      toast(errText(e), true);
+      if (/PIN errato/.test(e && e.message)) logoutAdmin();
+      throw e;
+    });
+    busy(btn, p); p.catch(function () {});
+  }
+  var delArmed = false;
+  function matchEditor() {
+    var usedEvents = new Set(ST.matches.filter(function (m) { return m.event_id && m.id !== ME.id; }).map(function (m) { return m.event_id; }));
+    var evs = state.events.filter(function (e) { return e.type === 'partita' && !usedEvents.has(e.id); }).sort(function (a, b) { return byDate(b, a); });
+    var opps = []; ST.matches.forEach(function (m) { if (opps.indexOf(m.opponent) < 0) opps.push(m.opponent); });
+    opps.sort(function (a, b) { return a.localeCompare(b, 'it'); });
+    var saveBtn = h('button', { class: 'primary', type: 'button', onclick: function () { saveMatch(saveBtn); } }, 'Salva la partita');
+
+    var grid = h('div', { class: 'tstat' }, h('span'), h('b', null, TEAM), h('b', { id: 'me-opp-name' }, ME.opponent || 'Avversari'));
+    TEAM_FIELDS.forEach(function (f) {
+      var pts = ['tries', 'conv', 'pen', 'drop'].indexOf(f[0]) >= 0 ? recomputePoints : null;
+      grid.append(h('span', null, f[1]), nin(ME, 'our_' + f[0], null, pts), nin(ME, 'opp_' + f[0], null, pts));
+    });
+    grid.append(h('span', null, h('b', null, 'Punti')), nin(ME, 'our_points', null, null, 'me-our-points'), nin(ME, 'opp_points', null, null, 'me-opp-points'));
+
+    return h('div', { class: 'stack' },
+      h('h3', { class: 'ed-sec' }, ME.id ? 'Modifica partita' : 'Nuova partita'),
+      evs.length || ME.event_id ? h('label', { class: 'lbl' }, 'Partita del calendario (facoltativo)',
+        h('select', { class: 'nin', onchange: function (e) { linkEvent(e.target.value); } },
+          h('option', { value: '' }, 'Nessun collegamento'),
+          evs.map(function (e) { return h('option', { value: e.id, selected: e.id === ME.event_id }, longDate(e.date) + ' ' + e.date.slice(0, 4) + (e.note ? ' · ' + e.note : '')); }))) : null,
+      h('div', { class: 'row2' },
+        h('label', { class: 'lbl' }, 'Data', h('input', { class: 'nin', type: 'date', value: ME.date, oninput: function (e) { ME.date = e.target.value; } })),
+        h('label', { class: 'lbl' }, 'Avversario', h('input', { class: 'nin', type: 'text', maxlength: '40', list: 'opp-list', value: ME.opponent, placeholder: 'Es. Recco',
+          oninput: function (e) { ME.opponent = e.target.value; var t = $('#me-opp-name'); if (t) t.textContent = ME.opponent || 'Avversari'; } }))),
+      h('datalist', { id: 'opp-list' }, opps.map(function (o) { return h('option', { value: o }); })),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Campo' },
+        h('button', { type: 'button', 'aria-pressed': String(ME.home), onclick: function () { ME.home = true; renderMatchAdmin(); } }, 'In casa'),
+        h('button', { type: 'button', 'aria-pressed': String(!ME.home), onclick: function () { ME.home = false; renderMatchAdmin(); } }, 'In trasferta')),
+      h('label', { class: 'lbl' }, 'Note (facoltativo)', h('input', { class: 'nin', type: 'text', maxlength: '80', value: ME.note, placeholder: 'Es. Coppa, vinta a tavolino',
+        oninput: function (e) { ME.note = e.target.value; } })),
+
+      h('h3', { class: 'ed-sec' }, 'Risultato'),
+      h('p', { class: 'hint' }, 'I punti si calcolano da soli da mete, trasformazioni, punizioni e drop: correggili se serve (es. meta tecnica).'),
+      grid,
+      h('button', { class: 'link', type: 'button', style: 'align-self:flex-start', onclick: function () {
+        ['tries', 'yellow', 'red'].forEach(function (k) { ME['our_' + k] = ME.rows.reduce(function (s, r) { return s + (r.sel ? num(r[k]) : 0); }, 0); });
+        [['conv', 'conv_made'], ['pen', 'pen_made'], ['drop', 'drop_made']].forEach(function (k) { ME['our_' + k[0]] = ME.rows.reduce(function (s, r) { return s + (r.sel ? num(r[k[1]]) : 0); }, 0); });
+        recomputePoints(); renderMatchAdmin(); toast('Totali copiati dalla formazione');
+      } }, 'Copia i nostri totali dalla formazione'),
+
+      h('h3', { class: 'ed-sec' }, 'Formazione'),
+      h('p', { class: 'hint' }, 'Per ogni numero scegli il giocatore e segna i suoi punti. Spegni "Entrato" per chi era in distinta ma non è sceso in campo: non conta come presenza. Le righe senza giocatore non vengono salvate.'),
+      h('div', null, ME.rows.map(rowEditor)),
+      h('button', { class: 'more', type: 'button', onclick: function () {
+        var n = ME.rows.reduce(function (mx, r) { return Math.max(mx, num(r.num)); }, 0) + 1;
+        ME.rows.push(emptyRow(Math.min(n, 40))); renderMatchAdmin();
+      } }, 'Aggiungi una riga'),
+
+      saveBtn,
+      h('button', { class: 'link', type: 'button', onclick: function () { ME = null; delArmed = false; renderMatchAdmin(); } }, 'Annulla'),
+      ME.id ? h('button', { class: 'del' + (delArmed ? ' armed' : ''), type: 'button', style: 'align-self:flex-start', onclick: function () {
+        if (!delArmed) { delArmed = true; renderMatchAdmin(); setTimeout(function () { delArmed = false; renderMatchAdmin(); }, 4000); return; }
+        delArmed = false;
+        var id = ME.id;
+        rpc('admin_delete_match', { p_pin: state.pin, p_id: id }).then(function () { toast('Partita rimossa'); ME = null; return loadStats(true); },
+          function (e) { toast(errText(e), true); });
+      } }, delArmed ? 'Conferma: rimuovi la partita' : 'Rimuovi la partita') : null);
+  }
+  function statPlayersBlock() {
+    var rows = ST.players.map(function (sp) {
+      if (spEdit === sp.id) {
+        var nameIn = h('input', { class: 'nin', type: 'text', maxlength: '60', value: sp.name, 'aria-label': 'Nome' });
+        var linkSel = h('select', { class: 'nin', 'aria-label': 'Collega a un giocatore della rosa' },
+          h('option', { value: '' }, 'Non collegato alla rosa'),
+          state.players.map(function (p) { return h('option', { value: p.id, selected: p.id === sp.player_id }, p.name); }));
+        return h('div', { class: 'item ren' }, nameIn, linkSel,
+          h('div', { class: 'acts' },
+            h('button', { class: 'role', type: 'button', 'aria-pressed': 'true', onclick: function () {
+              var v = nameIn.value.trim();
+              if (!v) { toast('Scrivi un nome.', true); return; }
+              adminCall('admin_update_stat_player', { p_id: sp.id, p_name: v, p_player_id: linkSel.value || null }, 'Salvato')
+                .then(function () { spEdit = null; return loadStats(true); }).catch(function () {});
+            } }, 'Salva'),
+            h('button', { class: 'del', type: 'button', onclick: function () { spEdit = null; renderMatchAdmin(); } }, 'Annulla')));
+      }
+      var linked = sp.player_id && playerById(sp.player_id);
+      return h('div', { class: 'item pl' },
+        h('span', null, sp.name, linked && linked.name !== sp.name ? h('small', null, ' · rosa: ' + linked.name) : linked ? h('small', null, ' · in rosa') : null),
+        h('div', { class: 'acts' }, h('button', { class: 'del', type: 'button', onclick: function () { spEdit = sp.id; renderMatchAdmin(); } }, 'Modifica')));
+    });
+    var d = h('details', { class: 'spl', open: spOpen, ontoggle: function () { spOpen = d.open; } },
+      h('summary', null, 'Nomi nelle statistiche (' + ST.players.length + ')'),
+      h('p', { class: 'hint' }, 'Correggi un nome o collegalo a un giocatore della rosa: così vede le sue statistiche quando sceglie il suo nome.'),
+      h('div', { class: 'list' }, rows));
+    return d;
+  }
+  function renderMatchAdmin() {
+    var box = $('#match-admin');
+    if (!box) return;
+    if (!ST.loaded) {
+      box.replaceChildren(h('p', { class: 'hint' }, ST.error ? 'Statistiche non raggiungibili.' : 'Caricamento…'));
+      if (!ST.loading && !ST.error) loadStats();
+      return;
+    }
+    if (ME) { box.replaceChildren(matchEditor()); return; }
+    var sel = h('select', { class: 'nin', 'aria-label': 'Partita da modificare', onchange: function (e) {
+      var m = matchById(e.target.value); if (m) startMatchEdit(m);
+    } }, h('option', { value: '' }, 'Modifica una partita giocata…'), seasonsList().map(function (s) {
+      return h('optgroup', { label: 'Stagione ' + seasonLabel(s) }, matchesOf(s).map(function (m) {
+        var t = teamsOf(m);
+        return h('option', { value: m.id }, shortDate(m.date) + ' · ' + t[0] + ' – ' + t[1] + ' ' + t[2] + '-' + t[3]);
+      }));
+    }));
+    box.replaceChildren(h('div', { class: 'stack' },
+      h('button', { class: 'primary', type: 'button', onclick: function () { startMatchEdit(null); } }, 'Inserisci una nuova partita'),
+      sel, statPlayersBlock()));
   }
 
   /* ---------- gestione (PIN) ---------- */
@@ -1102,19 +1782,25 @@ form.stack textarea { min-height: 120px; resize: vertical; }
       'Le taglie tra cui scegliere, dalla più piccola alla più grande. Rimuovendo una taglia si cancellano le scelte di chi l\'aveva selezionata.',
       'Es. XS');
 
-    root.replaceChildren(share, namesForm, evForm, ansPanel, garPanel, sizePanel);
+    var matchPanel = h('div', { class: 'panel stack', id: 'panel-matches' },
+      h('h2', null, 'Partite e statistiche'),
+      h('p', null, 'Dopo ogni partita inserisci risultato, formazione e marcatori: le statistiche si aggiornano da sole.'),
+      h('div', { id: 'match-admin' }));
+
+    root.replaceChildren(share, namesForm, evForm, ansPanel, matchPanel, garPanel, sizePanel);
+    renderMatchAdmin();
   }
 
   /* ---------- viste ---------- */
   function setView(v) {
     state.view = v;
-    $('#view-cal').hidden = v !== 'cal';
-    $('#view-admin').hidden = v !== 'admin';
-    $('#view-sizes').hidden = v !== 'sizes';
-    $('#tab-sizes').setAttribute('aria-current', v === 'sizes' ? 'page' : 'false');
-    $('#tab-cal').setAttribute('aria-current', v === 'cal' ? 'page' : 'false');
-    $('#tab-admin').setAttribute('aria-current', v === 'admin' ? 'page' : 'false');
+    if (v !== 'stats') clearHash();
+    ['cal', 'stats', 'sizes', 'admin'].forEach(function (k) {
+      $('#view-' + k).hidden = v !== k;
+      $('#tab-' + k).setAttribute('aria-current', v === k ? 'page' : 'false');
+    });
     window.scrollTo({ top: 0 });
+    if (v === 'stats') renderStats();
   }
   function renderAll() {
     if (state.askPin && !state.pin) {
@@ -1126,6 +1812,10 @@ form.stack textarea { min-height: 120px; resize: vertical; }
   }
 
   $('#tab-cal').addEventListener('click', function () { setView('cal'); });
+  $('#tab-stats').addEventListener('click', function () {
+    SV.depth = 0; SV.tab = 'tot';
+    history.replaceState(null, '', '#statistiche'); route();
+  });
   $('#tab-sizes').addEventListener('click', function () { state.askPin = false; setView('sizes'); renderAll(); });
   $('#tab-admin').addEventListener('click', function () { setView('admin'); });
   $('#admin-toggle').addEventListener('click', function () {
@@ -1138,6 +1828,7 @@ form.stack textarea { min-height: 120px; resize: vertical; }
   state.me = lsGet('rugby-me');
   state.coach = lsGet('rugby-coach') === '1';
   if (!configured) { $('#admin-toggle').hidden = true; $('#tabs').hidden = true; renderAll(); return; }
+  if (location.hash) route();
 
   var savedPin = lsGet('rugby-pin');
   if (savedPin) {
@@ -1146,6 +1837,7 @@ form.stack textarea { min-height: 120px; resize: vertical; }
     }, function () {});
   }
   load();
+  loadStats();
   setInterval(function () { if (document.visibilityState === 'visible') load(); }, REFRESH_MS);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
   window.addEventListener('focus', function () { load(); });
