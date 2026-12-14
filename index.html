@@ -191,10 +191,10 @@ form.stack textarea { min-height: 120px; resize: vertical; }
     <h1>Disponibilità</h1>
     <p class="sub">Partite e allenamenti. Segna se ci sei, tutta la squadra vede le risposte.</p>
     <div class="halfway" aria-hidden="true"></div>
-    <nav id="tabs" aria-label="Sezioni">
+    <nav id="tabs" aria-label="Sezioni" hidden>
       <button type="button" id="tab-cal" aria-current="page">Calendario</button>
       <button type="button" id="tab-sizes">Taglie</button>
-      <button type="button" id="tab-admin" hidden>Gestione</button>
+      <button type="button" id="tab-admin">Gestione</button>
     </nav>
   </header>
 
@@ -824,7 +824,7 @@ form.stack textarea { min-height: 120px; resize: vertical; }
   }
   function logoutAdmin() {
     state.pin = null; lsSet('rugby-pin', null);
-    $('#tab-admin').hidden = true; $('#view-admin').replaceChildren();
+    $('#tabs').hidden = true; $('#view-admin').replaceChildren();
     setView('cal'); updateToggle(); renderAll();
   }
   function updateToggle() { $('#admin-toggle').textContent = state.pin ? 'Esci dalla gestione' : 'Gestione squadra'; }
@@ -1019,7 +1019,7 @@ form.stack textarea { min-height: 120px; resize: vertical; }
   function busy(btn, p) { btn.disabled = true; p.then(function () { btn.disabled = false; }, function () { btn.disabled = false; }); }
 
   function enterAdmin() {
-    $('#tab-admin').hidden = false; updateToggle();
+    $('#tabs').hidden = false; updateToggle();
     var root = $('#view-admin');
 
     var namesForm = h('form', { class: 'panel stack', id: 'form-players' },
