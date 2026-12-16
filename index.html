@@ -993,7 +993,10 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); border-radi
     });
     return Array.from(map.values());
   }
+  // Partite vinte o perse a tavolino (nota con "tavolino"): restano nell'elenco ma non contano nel bilancio di squadra.
+  function isForfeit(m) { return /tavolino/i.test(m.note || ''); }
   function teamSum(ms) {
+    ms = ms.filter(function (m) { return !isForfeit(m); });
     var s = { g: ms.length, w: 0, d: 0, l: 0, pf: 0, pa: 0, tf: 0, ta: 0 };
     ms.forEach(function (m) { s[resOf(m)]++; s.pf += num(m.our_points); s.pa += num(m.opp_points); s.tf += num(m.our_tries); s.ta += num(m.opp_tries); });
     return s;
