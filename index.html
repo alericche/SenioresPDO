@@ -272,11 +272,6 @@ details.fold[open] > summary { border-bottom: 1px solid var(--line); border-radi
 .toast div.err { background: var(--no); color: var(--on-no); }
 .foot { color: var(--muted); font-size: 14px; text-align: center; margin: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .foot .link { color: var(--muted); font-weight: 500; font-size: 14px; }
-/* ---------- installazione dell'app ---------- */
-#install ol { margin: 10px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
-#install .acts { justify-content: flex-start; align-items: center; gap: 12px; margin-top: 12px; }
-#install .hint { margin-top: 10px; }
-main:has(#view-cal[hidden]) #install { display: none; }
 @media (prefers-reduced-motion: no-preference) { .ans, .name-btn { transition: background-color .12s, border-color .12s; } }
 </style>
 </head>
@@ -300,30 +295,6 @@ main:has(#view-cal[hidden]) #install { display: none; }
     </nav>
   </header>
 
-  <section id="install" class="panel" aria-labelledby="install-title" hidden>
-    <h2 id="install-title">Installa l'app</h2>
-    <p>Metti Seniores PDO tra le app del telefono. È gratis e non passa dagli store.</p>
-    <div id="install-ios" hidden>
-      <ol>
-        <li>Tocca <b>Condividi</b>, il quadrato con la freccia in su. Se non lo vedi, è dentro il pulsante <b>⋯</b>.</li>
-        <li>Scorri e tocca <b>Aggiungi alla schermata Home</b>.</li>
-        <li>Se compare <b>Apri come app web</b>, lascialo attivo e tocca <b>Aggiungi</b>.</li>
-      </ol>
-      <p class="hint">La prima volta che apri l'app scegli di nuovo il tuo nome. Le risposte già date restano.</p>
-    </div>
-    <div id="install-android" hidden>
-      <ol>
-        <li>Apri il menu <b>⋮</b> del browser.</li>
-        <li>Tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</li>
-      </ol>
-    </div>
-    <div class="acts">
-      <button type="button" class="primary" id="install-go" hidden>Installa</button>
-      <button type="button" class="link" id="install-how" hidden>Come si fa</button>
-      <button type="button" class="link" id="install-no">Non ora</button>
-    </div>
-  </section>
-
   <section id="view-cal" class="stack" aria-live="polite">
     <div class="panel"><h2>Caricamento</h2><p>Sto recuperando il calendario della squadra.</p></div>
   </section>
@@ -337,7 +308,6 @@ main:has(#view-cal[hidden]) #install { display: none; }
   <div class="foot">
     <span>Le risposte sono visibili a tutti i giocatori.</span>
     <button type="button" class="link" id="admin-toggle">Gestione squadra</button>
-    <button type="button" class="link" id="install-link" hidden>Installa l'app</button>
   </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1907,9 +1877,7 @@ main:has(#view-cal[hidden]) #install { display: none; }
 /* ---------- app installabile (PWA) ---------- */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 
@@ -1923,45 +1891,7 @@ main:has(#view-cal[hidden]) #install { display: none; }
       var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
       if (hiddenAt && Date.now() - hiddenAt > 3600000 && navigator.onLine && !typing && !get('rugby-pin')) location.reload();
     });
-    return;
   }
-
-  var ua = navigator.userAgent;
-  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var android = /Android/.test(ua);
-  var prompt = null; // la finestra di installazione offerta da Chrome, quando c'è
-
-  function draw(open, steps) {
-    $('install').hidden = !open;
-    $('install-go').hidden = !prompt;
-    $('install-ios').hidden = !(steps && ios);
-    $('install-android').hidden = !(steps && android && !prompt);
-    $('install-how').hidden = !!(steps || prompt);
-    $('install-link').hidden = !(ios || android || prompt);
-  }
-  var wanted = function () { return (ios || android) && !get('pdo-install'); };
-
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); prompt = e;
-    if (get('pdo-install') === 'fatto') set('pdo-install', null); // era stata disinstallata
-    draw(!$('install').hidden || wanted(), false);
-  });
-  window.addEventListener('appinstalled', function () { prompt = null; set('pdo-install', 'fatto'); draw(false); });
-  $('install-go').addEventListener('click', function () {
-    if (!prompt) return;
-    var p = prompt; prompt = null; // si può usare una volta sola
-    p.prompt();
-    p.userChoice.then(function (c) {
-      if (c.outcome !== 'accepted') set('pdo-install', 'no');
-      draw(false);
-    });
-  });
-  $('install-how').addEventListener('click', function () { draw(true, true); });
-  $('install-no').addEventListener('click', function () { set('pdo-install', 'no'); draw(false); });
-  $('install-link').addEventListener('click', function () {
-    $('tab-cal').click(); draw(true, true); $('install').scrollIntoView({ block: 'center' });
-  });
-  draw(wanted(), false);
 })();
 </script>
 </body>
